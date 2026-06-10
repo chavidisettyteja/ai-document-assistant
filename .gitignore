@@ -1,0 +1,7 @@
+node_modules/
+venv/
+.env
+__pycache__/
+faiss_index/
+documents/
+dist/
