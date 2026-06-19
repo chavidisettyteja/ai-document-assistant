@@ -2,7 +2,10 @@ fastapi
 uvicorn
 langchain
 langchain-community
-chromadb
-pypdf
+langchain-text-splitters
 sentence-transformers
-google-generativeai
+faiss-cpu
+pypdf
+openai
+python-multipart
+python-dotenv

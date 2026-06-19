@@ -62,68 +62,6 @@ def process_pdf(pdf_path):
     return True
 
 
-# def ask_ai(question):
-
-    print("Question:", question)
-
-    embeddings = get_embeddings()
-
-    db = FAISS.load_local(
-        FAISS_PATH,
-        embeddings,
-        allow_dangerous_deserialization=True
-    )
-
-    docs = db.similarity_search(
-        question,
-        k=3
-    )
-
-    context = ""
-
-    for doc in docs:
-
-        context += doc.page_content
-        context += "\n\n"
-
-    print("Retrieved Context Length:", len(context))
-
-    prompt = f"""
-You are a document assistant.
-
-Answer ONLY from the supplied context.
-
-If the answer does not exist in the context,
-respond exactly:
-
-Not found in uploaded document.
-
-Context:
-{context}
-
-Question:
-{question}
-"""
-
-    response = client.chat.completions.create(
-        model="meta-llama/llama-3.3-70b-instruct",
-        messages=[
-            {
-                "role": "user",
-                "content": prompt
-            }
-        ],
-        temperature=0.2
-    )
-
-    answer = response.choices[0].message.content
-
-    return {
-        "answer": answer,
-        "sources": context
-    }
-
-
 
 def ask_ai(question):
 
@@ -180,9 +118,9 @@ Question:
                 "source_type": "PDF"
             }
 
-    # =====================
+
     # FALLBACK TO LLM
-    # =====================
+  
 
     response = client.chat.completions.create(
         model="meta-llama/llama-3.3-70b-instruct",
