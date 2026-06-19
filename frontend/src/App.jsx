@@ -21,13 +21,18 @@ function App() {
     setUploadStatus("Uploading PDF...");
 
     try {
+      // const response = await fetch(
+      //   "http://127.0.0.1:8000/upload",
+      //   {
+      //     method: "POST",
+      //     body: formData,
+      //   }
+      // );
       const response = await fetch(
-        "http://127.0.0.1:8000/upload",
-        {
-          method: "POST",
-          body: formData,
-        }
-      );
+  `https://ai-document-assistant-production-ba54.up.railway.app/ask?question=${encodeURIComponent(
+    currentQuestion
+  )}`
+);
 
       const data = await response.json();
 
@@ -53,11 +58,16 @@ function App() {
     setLoading(true);
 
     try {
+      // const response = await fetch(
+      //   `http://127.0.0.1:8000/ask?question=${encodeURIComponent(
+      //     currentQuestion
+      //   )}`
+      // );
       const response = await fetch(
-        `http://127.0.0.1:8000/ask?question=${encodeURIComponent(
-          currentQuestion
-        )}`
-      );
+  `https://ai-document-assistant-production-ba54.up.railway.app/ask?question=${encodeURIComponent(
+    currentQuestion
+  )}`
+);
 
       const data = await response.json();
 
